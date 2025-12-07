@@ -1,0 +1,82 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : ٠١‏/١١‏/٢٠٢٥, ١:٢٤:٥٠ م
+    Author     : onecl
+*/
+body {
+  background-image: url(Bg.jpg);
+  background-size: cover;
+  background-attachment: fixed; 
+  margin: 0;
+  font-family: "Cairo", sans-serif;
+}
+
+.quiz-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: 50px auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+h1 {
+  color: #6b4f4f;
+  font-size: 35px;
+}
+h2 {
+  color: #6b4f4f;
+  font-size: 20px;
+}
+h3 {
+  color: #6b4f4f;
+  font-size: 16px;  
+}
+
+button {
+  background-color: linen;
+  color: #805f49;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #805f49;
+  color: white;
+}
+
+.options {
+  display: none;
+  margin-top: 15px;
+  text-align: left;
+}
+
+.options ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.options li {
+  margin: 10px 0;
+  font-size: 15px;
+  color: #444;
+}
+
+a {
+  color: #805f49;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+

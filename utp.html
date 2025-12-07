@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Find out your skin undertone with a quick quiz">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Undertone</title>
+
+  <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+  <div class="quiz-container">
+
+    <h1>Discover Your Skin Undertone</h1>
+    <h2>Answer these quick questions to find out your undertone:</h2>
+
+    <!-- Question 1 -->
+    <div class="question">
+      <label><h2>1. What color are the veins on your wrist?</h2></label>
+      <h3>Blue or purple</h3><input type="radio" name="veins" value="cool">
+      <h3>Green</h3><input type="radio" name="veins" value="warm">
+      <h3>A mix of both</h3><input type="radio" name="veins" value="neutral">
+      <h3>Hard to tell / slightly greenish</h3><input type="radio" name="veins" value="olive">
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+      <label><h2>2. Which jewelry looks better on you?</h2></label>
+      <h3>Silver</h3><input type="radio" name="jewelry" value="cool">
+      <h3>Gold</h3><input type="radio" name="jewelry" value="warm">
+      <h3>Both equally</h3><input type="radio" name="jewelry" value="neutral">
+      <h3>Rose gold or muted tones</h3><input type="radio" name="jewelry" value="olive">
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+      <label><h2>3. What clothing colors complement your complexion best?</h2></label>
+      <h3>Blue</h3><input type="radio" name="sun" value="cool">
+      <h3>Red</h3><input type="radio" name="sun" value="warm">
+      <h3>Cream</h3><input type="radio" name="sun" value="neutral">
+      <h3>Brown</h3><input type="radio" name="sun" value="olive">
+    </div>
+
+    <button onclick="showResult()">Get My Undertone</button>
+
+    <a href="index.html">
+      <button>Home Page</button>
+    </a>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function showResult() {
+      let veins = document.querySelector('input[name="veins"]:checked');
+      let jewelry = document.querySelector('input[name="jewelry"]:checked');
+      let sun = document.querySelector('input[name="sun"]:checked');
+
+      if (!veins || !jewelry || !sun) {
+        document.getElementById('result').innerText = "Please answer all questions!";
+        return;
+      }
+
+      let answers = [veins.value, jewelry.value, sun.value];
+
+      let coolCount = answers.filter(a => a === 'cool').length;
+      let warmCount = answers.filter(a => a === 'warm').length;
+      let neutralCount = answers.filter(a => a === 'neutral').length;
+      let oliveCount = answers.filter(a => a === 'olive').length;
+
+      let resultText = "";
+
+      if (oliveCount >= 2) {
+        resultText = "Your undertone is OLIVE. Muted earthy tones and rose gold jewelry will look amazing on you!";
+      } else if (coolCount > warmCount && coolCount > neutralCount) {
+        resultText = "Your undertone is COOL. Silver jewelry and blue-based colors will look great on you!";
+      } else if (warmCount > coolCount && warmCount > neutralCount) {
+        resultText = "Your undertone is WARM. Gold jewelry and earthy tones will complement you!";
+      } else {
+        resultText = "Your undertone is NEUTRAL. You can rock both warm and cool shades!";
+      }
+
+      document.getElementById('result').innerText = resultText;
+    }
+  </script>
+
+</body>
+</html>

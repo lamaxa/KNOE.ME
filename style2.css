@@ -1,0 +1,66 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : ٠١‏/١١‏/٢٠٢٥, ١١:٣٦:٣٣ ص
+    Author     : onecl
+*/
+body {
+  background-image: url(Bg.jpg);
+  background-size: cover;
+  background-attachment: fixed; 
+  margin: 0;
+  font-family: "Cairo", sans-serif;
+}
+
+.quiz-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 500px;
+  margin: auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h1 {
+  color: #6b4f4f;
+  font-size: 35px;
+}
+h2 {
+  color: #6b4f4f;
+  font-size: 20px;
+}
+h3 {
+  color: #6b4f4f;
+  font-size: 15px;  
+}
+.question {
+  margin: 15px 0;
+  text-align: left;
+}
+
+button {
+  background-color: linen;
+  color: #805f49;
+  font-size: 16px;
+  cursor: pointer;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #805f49;
+  color: white;
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #444;
+}
+

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Share Your Results | KNOW.ME</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap">
+  <style>
+    body {
+      background-color: #f6efe8;
+      font-family: "Cairo", sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #805f49;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* العنوان العلوي */
+    .top-bar {
+      background-color: #805f49;
+      color: linen;
+      text-align: center;
+      padding: 10px 0; /* قللنا المسافة */
+      margin: 0;
+      width: 100%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .top-bar h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    .top-bar p {
+      margin: 5px 0 0;
+      font-size: 16px;
+    }
+
+    /* النموذج */
+    .container {
+      background-color: #fff;
+      max-width: 600px;
+      width: 90%;
+      margin-top: 25px; /* تحكم بمقدار الفراغ بين العنوان والنموذج */
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-align: left;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-top: 15px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #805f49;
+      border-radius: 5px;
+      font-size: 16px;
+      font-family: "Cairo", sans-serif;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 25px;
+      background-color: #b29b83;
+      color: white;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a07c65;
+    }
+
+    .back-home {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .back-home a {
+      color: #805f49;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-home a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1>KNOW.ME</h1>
+    <p>Share Your Results 🤍</p>
+  </div>
+
+  <div class="container">
+    <form action="save_feedback.php" method="POST">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="undertone">Undertone:</label>
+      <select id="undertone" name="undertone" required>
+        <option value="">-- Select --</option>
+        <option value="Cool">Cool</option>
+        <option value="Warm">Warm</option>
+        <option value="Neutral">Neutral</option>
+        <option value="Olive">Olive</option>
+      </select>
+
+      <label for="hair_porosity">Hair Porosity:</label>
+      <select id="hair_porosity" name="hair_porosity" required>
+        <option value="">-- Select --</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+
+      <button type="submit">Submit Results</button>
+    </form>
+
+    <div class="back-home">
+      <a href="index.html">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

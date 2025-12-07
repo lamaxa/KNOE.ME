@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="Find out your hair porosity with a quick quiz">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Hair Porosity</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+  <div class="quiz-container">
+    <h1>Discover Your Hair Porosity</h1>
+    <h2>Answer these quick questions to find out your hair porosity:</h2>
+
+    <!-- Question 1 -->
+    <div class="question">
+      <label><h2>1. How does your hair react to water?</h2></label>
+      <h3>Absorbs quickly</h3><input type="radio" name="water" value="high">
+      <h3>Takes time to absorb</h3><input type="radio" name="water" value="low">
+      <h3>Absorbs moderately</h3><input type="radio" name="water" value="medium">
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question">
+      <label><h2>2. How often does your hair feel dry?</h2></label>
+      <h3>Very often</h3><input type="radio" name="dryness" value="high">
+      <h3>Rarely</h3><input type="radio" name="dryness" value="low">
+      <h3>Sometimes</h3><input type="radio" name="dryness" value="medium">
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question">
+      <label><h2>3. How well does your hair hold styles?</h2></label>
+      <h3>Not well</h3><input type="radio" name="style" value="high">
+      <h3>Very well</h3><input type="radio" name="style" value="low">
+      <h3>Fairly well</h3><input type="radio" name="style" value="medium">
+    </div>
+
+    <button onclick="showResult()">Get My Porosity Type</button>
+
+    <a href="index.html">
+      <button>Home Page</button>
+    </a>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function showResult() {
+      let water = document.querySelector('input[name="water"]:checked');
+      let dryness = document.querySelector('input[name="dryness"]:checked');
+      let style = document.querySelector('input[name="style"]:checked');
+
+      if (!water || !dryness || !style) {
+        document.getElementById('result').innerText = "Please answer all questions!";
+        return;
+      }
+
+      let answers = [water.value, dryness.value, style.value];
+
+      let highCount = answers.filter(a => a === 'high').length;
+      let lowCount = answers.filter(a => a === 'low').length;
+      let mediumCount = answers.filter(a => a === 'medium').length;
+
+      let resultText = "";
+      if (highCount >= 2) {
+        resultText = "Your hair porosity is HIGH. Your hair absorbs moisture quickly but loses it fast. Use heavier products and deep conditioning.";
+      } else if (lowCount >= 2) {
+        resultText = "Your hair porosity is LOW. Your hair resists moisture and takes time to absorb products. Use heat to help products penetrate.";
+      } else {
+        resultText = "Your hair porosity is MEDIUM. Your hair maintains moisture well and is easy to style. Maintain with regular care.";
+      }
+
+      document.getElementById('result').innerText = resultText;
+    }
+  </script>
+
+</body>
+</html>
